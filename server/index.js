@@ -45,7 +45,7 @@ app.use("/management", managementRoutes);
 app.use("/sales", salesRoutes);
 
 /* Serve the production client and its browser routes. */
-const clientDist = fileURLToPath(new URL("../client/dist", import.meta.url));
+const clientDist = fileURLToPath(new URL("../client/build", import.meta.url));
 app.get("/health", (_req, res) => res.json({ status: "ok" }));
 app.use(express.static(clientDist));
 app.get("*", (req, res, next) => {

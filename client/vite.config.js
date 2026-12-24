@@ -6,6 +6,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), ["REACT_APP_", "VITE_"]);
   return {
     plugins: [react()],
+    build: { outDir: "build" },
     resolve: {
       alias: {
         state: fileURLToPath(new URL("./src/state", import.meta.url)),
