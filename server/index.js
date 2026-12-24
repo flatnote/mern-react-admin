@@ -5,6 +5,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import helmet from "helmet";
 import morgan from "morgan";
+import { fileURLToPath } from "node:url";
 import clientRoutes from "./routes/client.js";
 import generalRoutes from "./routes/general.js";
 import managementRoutes from "./routes/management.js";
@@ -42,6 +43,17 @@ app.use("/client", clientRoutes);
 app.use("/general", generalRoutes);
 app.use("/management", managementRoutes);
 app.use("/sales", salesRoutes);
+
+/* Serve the production client and its browser routes. */
+const clientDist = fileURLToPath(new URL("../client/dist", import.meta.url));
+app.get("/health", (_req, res) => res.json({ status: "ok" }));
+app.use(express.static(clientDist));
+app.get("*", (req, res, next) => {
+  if (!req.accepts("html") || /^\/(client|general|management|sales)(\/|$)/.test(req.path)) {
+    return next();
+  }
+  res.sendFile("index.html", { root: clientDist });
+});
 
 /* MONGOOSE SETUP */
 const PORT = process.env.PORT || 9000;
